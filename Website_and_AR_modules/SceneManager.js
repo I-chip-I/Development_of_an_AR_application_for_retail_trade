@@ -17,6 +17,7 @@ export class SceneManager
 
         this.renderer.setPixelRatio( window.devicePixelRatio );
         this.renderer.setSize( window.innerWidth, window.innerHeight );
+        this.renderer.setClearColor( 0x000000, 0 );
         this.renderer.xr.enabled = true;
         this.renderer.xr.setReferenceSpaceType( 'local-floor' );
         document.body.appendChild( this.renderer.domElement );
