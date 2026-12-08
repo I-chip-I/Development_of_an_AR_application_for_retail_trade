@@ -13,6 +13,7 @@ export class UIManager
         this.rebootSystem = rebootSystem;
     }
 
+    //Method to initialize event handlers for user interaction with elements of catalogue and product card interfaces
     init()
     {
         this.catalogueGrid.addEventListener( 'click', ( event ) =>
@@ -33,6 +34,7 @@ export class UIManager
         } );
     }
 
+    //Method to switch the catalogue interface to the product card interface, set the product card title and call loadNewModel()
     openProductCardPage( cardName )
     {
         this.cataloguePage.classList.add( "hidden" );
@@ -42,6 +44,7 @@ export class UIManager
         this.modelManager.loadNewModel();
     }
 
+    //Method to change the AR button design and position manually
     changeARButtonDesign( arButton )
     {
         arButton.style.backgroundColor = '#1a3079';
@@ -63,11 +66,12 @@ export class UIManager
         arButton.style.transform = 'none';
     }
 
+    //Method to switch the product card interface to the catalogue interface and call this.rebootSystem( true )
     closeProductCardPage()
     {
         this.productCardPage.classList.add( "hidden" );
         this.cataloguePage.classList.remove( "hidden" );
 
-        this.rebootSystem();
+        this.rebootSystem( true );
     }
 }

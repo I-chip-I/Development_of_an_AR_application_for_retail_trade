@@ -29,6 +29,7 @@ export class ARManager
         this.controller2 = this.sceneManager.renderer.xr.getController( 1 );
     }
 
+    //Method to initialize fields and scene components that are responsible for AR logic and event handler to start rendering the scene
     init()
     {   
         const ARbutton = document.body.appendChild( ARButton.createButton( this.sceneManager.renderer, { requiredFeatures: [ 'hit-test' ] } ) );
@@ -44,8 +45,11 @@ export class ARManager
             document.body.appendChild( ARbutton );
         }
         this.uiManager.changeARButtonDesign( ARbutton );
-    
-        this.sceneManager.renderer.setAnimationLoop( this.animate.bind( this ) );
+
+        ARbutton.addEventListener( 'click', () =>
+        {
+            this.sceneManager.renderer.setAnimationLoop( this.animate.bind( this ) );
+        } );
 
         this.controller1.addEventListener( 'select', this.addNewObject.bind( this ) );
         this.sceneManager.scene.add( this.controller1 );
@@ -58,29 +62,33 @@ export class ARManager
         this.sceneManager.scene.add( this.mark );
     }
 
+    //Method to place decor item model in the scene
     addNewObject()
     {
-        if ( this.mark.visible && this.modelManager.decorationModel != null ) 
+        if ( !this.mark.visible || !this.modelManager.decorationModel ) 
         { 
-            const decorationObject = this.modelManager.createNewCopy();
-            decorationObject.userData.tag = "model";
-                            
-            this.mark.matrix.decompose( decorationObject.position, decorationObject.quaternion, decorationObject.scale );
-
-            if ( this.modelManager.displacement )
-            {
-                decorationObject.position.y = this.modelManager.displacement;
-            }
-
-            if ( this.modelManager.modelScale )
-            {
-                decorationObject.scale.set( this.modelManager.modelScale, this.modelManager.modelScale, this.modelManager.modelScale );
-            }
-    
-            this.sceneManager.scene.add( decorationObject );
+            return;
         }
+
+        const decorationObject = this.modelManager.createNewCopy();
+        decorationObject.userData.tag = "model";
+                            
+        this.mark.matrix.decompose( decorationObject.position, decorationObject.quaternion, decorationObject.scale );
+
+        if ( this.modelManager.displacement )
+        {
+            decorationObject.position.y = this.modelManager.displacement;
+        }
+
+        if ( this.modelManager.modelScale )
+        {
+            decorationObject.scale.set( this.modelManager.modelScale, this.modelManager.modelScale, this.modelManager.modelScale );
+        }
+    
+        this.sceneManager.scene.add( decorationObject );
     }
 
+    //Method to process the hit-test result
     processHitTestResult( frame, referenceSpace )
     {
         const hitTestResults = frame.getHitTestResults( this.hitTestSource );
@@ -125,6 +133,7 @@ export class ARManager
 		}
     }
 
+    //Method to initialize the hit-test source and event handler for the AR session end, call processHitTestResult( frame, referenceSpace ), manage rendering the scene and call this.rebootSystem( false )
     animate( timestamp, frame ) 
     {
 	    if ( !frame ) 
@@ -147,9 +156,8 @@ export class ARManager
 
 			session.addEventListener( 'end', () =>
             {
-				this.hitTestSourceRequested = false;
-				this.hitTestSource = null;
-                this.rebootSystem();
+				this.sceneManager.renderer.setAnimationLoop( null );
+                this.rebootSystem( false );
 			} );
 
 			this.hitTestSourceRequested = true;
@@ -163,6 +171,7 @@ export class ARManager
         this.sceneManager.render();
     }
 
+    //Method to reset fields and scene components' states that are responsible for AR logic to their initial values
     resetModule()
     {
         this.mark.visible = false;
@@ -171,6 +180,5 @@ export class ARManager
         this.lastMarkPosition.set( 0, 0, 0 );
         this.lastMarkQuaternion.set( 0, 0, 0, 1 );
         this.firstHit = true;
-        this.sceneManager.renderer.setAnimationLoop( this.animate.bind( this ) );
     }
 }

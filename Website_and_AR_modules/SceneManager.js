@@ -44,13 +44,8 @@ export class SceneManager
     }
 
     //Method to pause rendering and delete all objects with tag "model"
-    resetModule()
+    resetModule( productCardPageClosed )
     {
-        if ( this.renderer ) 
-        {
-            this.renderer.setAnimationLoop( null );
-        }
-
         for ( let i = this.scene.children.length - 1; i >= 0; i-- ) 
         {
             const child = this.scene.children[ i ];
@@ -61,13 +56,16 @@ export class SceneManager
             }
         }
 
-        if ( this.scene.environment ) 
-        {
-            this.scene.environment.dispose();
-            this.scene.environment = null;
-        }
+        if( productCardPageClosed == true )
+	    {
+		    if ( this.scene.environment ) 
+            {
+                this.scene.environment.dispose();
+                this.scene.environment = null;
+            }
 
-        this.environmentPath = null;
+            this.environmentPath = null;
+	    }
 
         this.renderer.clear();
     }

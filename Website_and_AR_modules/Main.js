@@ -20,9 +20,14 @@ function onWindowResize()
 
 window.addEventListener( 'resize', onWindowResize );
 
-function rebootSystem()
+function rebootSystem( productCardPageClosed )
 {
-    sceneManager.resetModule();
-	modelManager.resetModule();
+	sceneManager.resetModule( productCardPageClosed );
+
+	if( productCardPageClosed == true )
+	{
+		modelManager.resetModule();
+	}
+
     arManager.resetModule();
 }
