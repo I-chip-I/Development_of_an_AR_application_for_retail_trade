@@ -1,13 +1,15 @@
 export class UIManager
 {
+    modelManager = null;
     rebootSystem = null;
     cataloguePage = document.getElementById( 'catalogue-page' );
     catalogueGrid = document.getElementById( 'catalogue-grid' );
     productCardPage = document.getElementById( 'product-card-page' );
     productCardTitle = document.getElementById( 'product-card-title' );
 
-    constructor( rebootSystem )
+    constructor( modelManager, rebootSystem )
     {
+        this.modelManager = modelManager;
         this.rebootSystem = rebootSystem;
     }
 
@@ -36,6 +38,8 @@ export class UIManager
         this.cataloguePage.classList.add( "hidden" );
         this.productCardPage.classList.remove( "hidden" );
         this.productCardTitle.innerText = cardName;
+
+        this.modelManager.loadNewModel();
     }
 
     changeARButtonDesign( arButton )

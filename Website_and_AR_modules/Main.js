@@ -3,9 +3,9 @@ import { ModelManager } from './ModelManager.js';
 import { SceneManager } from './SceneManager.js';
 import { UIManager } from './UIManager.js';
 
-const uiManager = new UIManager( rebootSystem );
 const sceneManager = new SceneManager();
-const modelManager = new ModelManager();
+const modelManager = new ModelManager( sceneManager );
+const uiManager = new UIManager( modelManager, rebootSystem );
 const arManager = new ARManager( uiManager, sceneManager, modelManager, rebootSystem );
 
 uiManager.init();
@@ -23,5 +23,6 @@ window.addEventListener( 'resize', onWindowResize );
 function rebootSystem()
 {
     sceneManager.resetModule();
+	modelManager.resetModule();
     arManager.resetModule();
 }

@@ -1,10 +1,13 @@
 import * as THREE from 'three';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 export class SceneManager
 {
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.01, 20 );
     renderer = new THREE.WebGLRenderer( { antialias: true, alpha: true } );
+    loader = new RGBELoader();
+    environmentPath = null;
+    camera = new THREE.PerspectiveCamera( 55, window.innerWidth / window.innerHeight, 0.01, 20 );
 
     constructor()
     {
@@ -19,11 +22,27 @@ export class SceneManager
         document.body.appendChild( this.renderer.domElement );
     }
 
+    //Method to load the new environment
+    loadNewEnvironment()
+    {
+        this.loader.load( this.environmentPath, (texture) =>
+        {
+            //Check if this environment is still needed
+            if( this.environmentPath )
+            {
+                texture.mapping = THREE.EquirectangularReflectionMapping;
+                this.scene.environment = texture;
+            }
+        } );
+    }
+
+    //Method to render the scene
     render()
     {
         this.renderer.render( this.scene, this.camera );
     }
 
+    //Method to pause rendering and delete all objects with tag "model"
     resetModule()
     {
         if ( this.renderer ) 
@@ -40,6 +59,14 @@ export class SceneManager
                 this.scene.remove( child );
             }
         }
+
+        if ( this.scene.environment ) 
+        {
+            this.scene.environment.dispose();
+            this.scene.environment = null;
+        }
+
+        this.environmentPath = null;
 
         this.renderer.clear();
     }
