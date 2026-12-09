@@ -9,17 +9,15 @@ public class QueryService
         this.decorItemRepository = repository;
     }
 
-    public ModelParameters getModelParameters( String cardNum )
+    public ModelParameters getModelParameters( String itemId )
     {
-        ModelParameters modelParameters = decorItemRepository.findDecorItemData( cardNum );
+        ModelParameters modelParameters = decorItemRepository.findDecorItemData( itemId );
         
         if ( modelParameters == null )
         {
-            System.out.println( "Товар не найден. Тест 1 пройден." );
             return null;
         }
         
-        System.out.println( "Товар найден. Тест 2 пройден." );
         return modelParameters;
     }
 }
