@@ -1,5 +1,7 @@
 package Data_base_interaction_modules;
 
+import java.sql.SQLException;
+
 public class QueryService
 {
     private DecorItemRepository decorItemRepository;
@@ -9,9 +11,9 @@ public class QueryService
         this.decorItemRepository = repository;
     }
 
-    public ModelParameters getModelParameters( String itemId )
+    public ModelParameters getModelParameters( String article ) throws SQLException
     {
-        ModelParameters modelParameters = decorItemRepository.findDecorItemData( itemId );
+        ModelParameters modelParameters = decorItemRepository.findDecorItemData( article );
         
         if ( modelParameters == null )
         {

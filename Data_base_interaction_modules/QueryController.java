@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpExchange;
 import java.io.IOException;
 import java.util.Locale;
 import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
 import java.io.OutputStream;
 
 public class QueryController implements HttpHandler
@@ -31,32 +32,43 @@ public class QueryController implements HttpHandler
 
         if ( query == null || query.split( "=" ).length < 2 )
         {
-            response = "{\"error\": \"Bad request\"}";
+            response = "{\"Error\": \"Bad request\"}";
             statusCode = 400;
 
             respond( exchange, response, statusCode );
+            return;
+        }
+
+        try
+        {
+            String article = query.split( "=" )[ 1 ];
+            ModelParameters modelParameters = queryService.getModelParameters( article );
+
+            if ( modelParameters == null )
+            {
+                response = "{\"Error\": \"Decor item was not found\"}";
+                statusCode = 404;
+            }
+            else
+            {
+                response = String.format(
+                    Locale.US,
+                    "{\"modelPath\":\"%s\",\"displacement\":%f,\"modelScale\":%f, \"environmentPath\":\"%s\"}",
+                    modelParameters.getModelPath(),
+                    modelParameters.getDisplacement(),
+                    modelParameters.getModelScale(),
+                    modelParameters.getEnvironmentPath()
+                );
+                statusCode = 200;
+            }
+        }
+        catch ( SQLException dataBaseException )
+        {
+            response = "{\"Error\": \"Unable to connect to the data base\"}";
+            statusCode = 500;
+
+            respond( exchange, response, statusCode );
             return; 
-        }
-
-        String itemId = query.split( "=" )[ 1 ];
-        ModelParameters modelParameters = queryService.getModelParameters( itemId );
-
-        if ( modelParameters == null )
-        {
-            response = "{\"error\": \"Decor item was not found\"}";
-            statusCode = 404;
-        }
-        else
-        {
-            response = String.format(
-                Locale.US,
-                "{\"modelPath\":\"%s\",\"displacement\":%f,\"modelScale\":%f, \"environmentPath\":\"%s\"}",
-                modelParameters.getModelPath(),
-                modelParameters.getDisplacement(),
-                modelParameters.getModelScale(),
-                modelParameters.getEnvironmentPath()
-            );
-            statusCode = 200;
         }
 
         respond( exchange, response, statusCode );
