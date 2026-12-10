@@ -2,33 +2,27 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export class ModelManager
 {
-    sceneManager = null;
     decorationModel = null;
     loader = new GLTFLoader();
     modelPath = null;
     displacement = null;
     modelScale = null;
 
-    constructor( sceneManager )
-    {
-        this.sceneManager = sceneManager;
-    }
-
     //Method to call getModelParameters(), load the new model and call loadNewEnvironment()
     loadNewModel()
     {
-        this.getModelParameters();
+        const environmentPath = this.getModelParameters();
 
         this.loader.load( this.modelPath, (gltf) => 
         {
             //Check if this model is still needed
             if( this.modelPath )
             {
-                this.decorationModel = gltf.scene; 
+                this.decorationModel = gltf.scene;
             }
         });
 
-        this.sceneManager.loadNewEnvironment();
+        return environmentPath;
     }
 
     //Method to get parameters of the new model and its environment
@@ -37,7 +31,8 @@ export class ModelManager
         this.modelPath = './Models_and_tools/origami_paper_crane_on_string.glb';
         this.displacement = 2;
         this.modelScale = 0.5;
-        this.sceneManager.environmentPath = './Models_and_tools/ferndale_studio_01_1k.hdr';
+
+        return './Models_and_tools/ferndale_studio_01_1k.hdr';
     }
 
     //Method to create a copy of the new model

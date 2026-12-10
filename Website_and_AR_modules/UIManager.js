@@ -1,18 +1,20 @@
 export class UIManager
 {
     modelManager = null;
+    sceneManager = null;
     rebootSystem = null;
     cataloguePage = document.getElementById( 'catalogue-page' );
     catalogueGrid = document.getElementById( 'catalogue-grid' );
     productCardPage = document.getElementById( 'product-card-page' );
     productCardTitle = document.getElementById( 'product-card-title' );
 
-    constructor( modelManager, rebootSystem )
+    constructor( modelManager, sceneManager, rebootSystem )
     {
         this.modelManager = modelManager;
+        this.sceneManager = sceneManager;
         this.rebootSystem = rebootSystem;
     }
-
+ 
     //Method to initialize event handlers for user interaction with elements of catalogue and product card interfaces
     init()
     {
@@ -41,7 +43,7 @@ export class UIManager
         this.productCardPage.classList.remove( "hidden" );
         this.productCardTitle.innerText = cardName;
 
-        this.modelManager.loadNewModel();
+        this.sceneManager.loadNewEnvironment( this.modelManager.loadNewModel() );
     }
 
     //Method to change the AR button design and position manually

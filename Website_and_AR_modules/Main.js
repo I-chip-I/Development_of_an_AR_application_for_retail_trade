@@ -4,8 +4,8 @@ import { SceneManager } from './SceneManager.js';
 import { UIManager } from './UIManager.js';
 
 const sceneManager = new SceneManager();
-const modelManager = new ModelManager( sceneManager );
-const uiManager = new UIManager( modelManager, rebootSystem );
+const modelManager = new ModelManager();
+const uiManager = new UIManager( modelManager, sceneManager, rebootSystem );
 const arManager = new ARManager( uiManager, sceneManager, modelManager, rebootSystem );
 
 uiManager.init();
