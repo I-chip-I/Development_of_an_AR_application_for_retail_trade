@@ -3,10 +3,18 @@ export class UIManager
     modelManager = null;
     sceneManager = null;
     rebootSystem = null;
+
     cataloguePage = document.getElementById( 'catalogue-page' );
     catalogueGrid = document.getElementById( 'catalogue-grid' );
     productCardPage = document.getElementById( 'product-card-page' );
     productCardTitle = document.getElementById( 'product-card-title' );
+
+    ARbuttonPlaceholder = document.getElementById( 'ar-button-placeholder' );
+    ARbuttonContainer = document.getElementById( 'ar-button-container' );
+
+    messagePage = document.getElementById( 'message-page' );
+    errorMessageText = document.getElementById( 'error-message-text' );
+    instructionText = document.getElementById( 'instruction-text' );
 
     constructor( modelManager, sceneManager, rebootSystem )
     {
@@ -30,9 +38,19 @@ export class UIManager
             }
         } );
 
+        this.ARbuttonPlaceholder.addEventListener( 'click', () =>
+        {
+            this.openMessagePage( "Scene components are still loading", "Try again in a few seconds" );
+        } );
+
         document.getElementById( 'close-button' ).addEventListener( 'click', () =>
         {
             this.closeProductCardPage();
+        } );
+
+        document.getElementById( 'message-close-button' ).addEventListener( 'click', () =>
+        {
+            this.closeMessagePage();
         } );
     }
 
@@ -42,6 +60,7 @@ export class UIManager
         this.cataloguePage.classList.add( "hidden" );
         this.productCardPage.classList.remove( "hidden" );
         this.productCardTitle.innerText = cardName;
+        this.setARbutton( false );
 
         try
         {
@@ -50,13 +69,24 @@ export class UIManager
             if ( environmentParameter )
             {
                 await this.sceneManager.loadNewEnvironment( environmentParameter );
+                this.setARbutton( true );
             }
         }
         catch ( loadingError )
         {
-            if ( this.productCardPage.classList.contains( "hidden" ) )
-            {
+            this.rebootSystem( true );
 
+            if ( loadingError.message === "Error placeholder" )
+            {
+                //Error placeholder
+            }
+            else if ( loadingError.message === "Failed to load decor item model" )
+            {
+                this.openMessagePage( "Failed to load decor item model", "Try reopening the card from the catalogue" );
+            }
+            else
+            {
+                this.openMessagePage( "Failed to load decor item environment", "Try reopening the card from the catalogue" );
             }
         }
     }
@@ -83,6 +113,21 @@ export class UIManager
         arButton.style.transform = 'none';
     }
 
+    //Method to set the AR button on the page when the components are loaded
+    setARbutton( componentsLoaded )
+    {
+        if ( componentsLoaded )
+        {
+            this.ARbuttonPlaceholder.classList.add( 'hidden' );
+            this.ARbuttonContainer.classList.remove( 'hidden' );
+        }
+        else
+        {
+            this.ARbuttonContainer.classList.add( 'hidden' );
+            this.ARbuttonPlaceholder.classList.remove( 'hidden' );
+        }
+    }
+
     //Method to switch the product card interface to the catalogue interface and call this.rebootSystem( true )
     closeProductCardPage()
     {
@@ -90,5 +135,19 @@ export class UIManager
         this.cataloguePage.classList.remove( "hidden" );
 
         this.rebootSystem( true );
+    }
+
+    //Method to show message interface
+    openMessagePage( errorMessage, instruction )
+    {
+        this.errorMessageText.innerText = errorMessage;
+        this.instructionText.innerText = instruction;
+        this.messagePage.classList.remove( 'hidden' );
+    }
+
+    //Method to hide message interface
+    closeMessagePage()
+    {
+        this.messagePage.classList.add( 'hidden' );
     }
 }

@@ -38,8 +38,9 @@
             	<div class="product-card-container">
                 	<div class="product-card-left">
                     	<div class="product-card-image">Photo</div>
+						<button id="ar-button-placeholder" class="ar-button-placeholder">START AR</button>
 						<div id="ar-button-container"></div>
-						<button class="add-button" disabled>To cart</button>
+						<button id="add-button-placeholder" class="add-button-placeholder">To cart</button>
                 	</div>
 
                 	<div class="product-card-right">
@@ -50,6 +51,17 @@
             	</div>
         	</div>
     	</div>
+
+		<!-- Page 3: Message overlay -->
+		<div id="message-page" class="hidden">
+			<div class="message-overlay">
+				<div class="message-box">
+					<button id="message-close-button" class="close-button">x</button>
+					<p id="error-message-text" class="error-message-text"></p>
+					<p id="instruction-text" class="instruction-text"></p>
+				</div>
+			</div>
+		</div>
 		<script type="module" src="./Website_and_AR_modules/Main.js"></script>
 	</body>
 </html>
