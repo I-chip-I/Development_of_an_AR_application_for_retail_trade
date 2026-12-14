@@ -24,17 +24,36 @@ export class SceneManager
     }
 
     //Method to load the new environment
-    loadNewEnvironment()
+    async loadNewEnvironment( environmentPath )
     {
-        this.loader.load( this.environmentPath, (texture) =>
+        this.environmentPath = environmentPath;
+        const currentEnvironmentPath = this.environmentPath;
+
+        try
         {
+            const texture = await this.loader.loadAsync( this.environmentPath );
+
             //Check if this environment is still needed
-            if( this.environmentPath )
+            if( currentEnvironmentPath !== this.environmentPath )
             {
-                texture.mapping = THREE.EquirectangularReflectionMapping;
-                this.scene.environment = texture;
+                texture.dispose();
+                return;
             }
-        } );
+
+            texture.mapping = THREE.EquirectangularReflectionMapping;
+            this.scene.environment = texture;
+
+        }
+        catch ( loadingError )
+        {
+            //Check if an error message is still needed
+            if ( currentEnvironmentPath !== this.environmentPath )
+            {
+                return;
+            }
+
+            throw new Error( "Failed to load decor item environment", { cause: loadingError } );
+        }
     }
 
     //Method to render the scene

@@ -8,21 +8,36 @@ export class ModelManager
     displacement = null;
     modelScale = null;
 
-    //Method to call getModelParameters(), load the new model and call loadNewEnvironment()
-    loadNewModel()
+    //Method to call getModelParameters(), load the new model and return environmentPath
+    async loadNewModel()
     {
-        const environmentPath = this.getModelParameters();
+        const environmentParameter = this.getModelParameters();
+        const currentModelPath = this.modelPath;
 
-        this.loader.load( this.modelPath, (gltf) => 
+        try
         {
+            const model = await this.loader.loadAsync( this.modelPath );
+            
             //Check if this model is still needed
-            if( this.modelPath )
+            if( currentModelPath !== this.modelPath )
             {
-                this.decorationModel = gltf.scene;
+                this.deleteModel( model.scene );
+                return null;
             }
-        });
+            
+            this.decorationModel = model.scene;
+            return environmentParameter;
+        }
+        catch ( loadingError )
+        {
+            //Check if an error message is still needed
+            if ( currentModelPath !== this.modelPath )
+            {
+                return null;
+            }
 
-        return environmentPath;
+            throw new Error( "Failed to load decor item model", { cause: loadingError } );
+        }
     }
 
     //Method to get parameters of the new model and its environment
@@ -41,30 +56,34 @@ export class ModelManager
         return this.decorationModel.clone();
     }
 
+    deleteModel( modelToDelete )
+    {
+        modelToDelete.traverse( ( child ) =>
+        {
+            if ( child.isMesh )
+            {
+                child.geometry.dispose();
+
+                Object.values( child.material ).forEach( ( materialComponent ) =>
+                {
+                    //Check for material PBR-maps
+                    if ( materialComponent && materialComponent.isTexture )
+                    {
+                        materialComponent.dispose();
+                    }
+                } );
+
+                child.material.dispose();
+            }
+        } );
+    }
+
     //Method to delete the current model and reset its parameters
     resetModule()
     {
         if ( this.decorationModel )
         {
-            this.decorationModel.traverse( ( child ) =>
-            {
-                if ( child.isMesh )
-                {
-                    child.geometry.dispose();
-
-                    Object.values( child.material ).forEach( ( materialComponent ) =>
-                    {
-                        //Check for material PBR-maps
-                        if ( materialComponent && materialComponent.isTexture )
-                        {
-                            materialComponent.dispose();
-                        }
-                    } );
-
-                    child.material.dispose();
-                }
-            } );
-
+            this.deleteModel( this.decorationModel );
             this.decorationModel = null;
         }
 

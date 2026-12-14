@@ -37,13 +37,28 @@ export class UIManager
     }
 
     //Method to switch the catalogue interface to the product card interface, set the product card title and call loadNewModel()
-    openProductCardPage( cardName )
+    async openProductCardPage( cardName )
     {
         this.cataloguePage.classList.add( "hidden" );
         this.productCardPage.classList.remove( "hidden" );
         this.productCardTitle.innerText = cardName;
 
-        this.sceneManager.loadNewEnvironment( this.modelManager.loadNewModel() );
+        try
+        {
+            const environmentParameter = await this.modelManager.loadNewModel();
+
+            if ( environmentParameter )
+            {
+                await this.sceneManager.loadNewEnvironment( environmentParameter );
+            }
+        }
+        catch ( loadingError )
+        {
+            if ( this.productCardPage.classList.contains( "hidden" ) )
+            {
+
+            }
+        }
     }
 
     //Method to change the AR button design and position manually
