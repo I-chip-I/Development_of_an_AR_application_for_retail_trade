@@ -64,7 +64,7 @@ public class QueryController implements HttpHandler
         }
         catch ( SQLException dataBaseException )
         {
-            response = "{\"Error\": \"Unable to connect to the data base\"}";
+            response = "{\"Error\": \"Failed to connect to the data base\"}";
             statusCode = 500;
 
             respond( exchange, response, statusCode );

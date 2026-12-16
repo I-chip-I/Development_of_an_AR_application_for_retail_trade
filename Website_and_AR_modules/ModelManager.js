@@ -2,24 +2,33 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export class ModelManager
 {
+    decorItemArticle = null;
     decorationModel = null;
     loader = new GLTFLoader();
     modelPath = null;
     displacement = null;
     modelScale = null;
 
-    //Method to call getModelParameters(), load the new model and return environmentPath
-    async loadNewModel()
+    //Method to call getModelParameters( decorItemArticle ), load the new model and return environmentParameter
+    async loadNewModel( decorItemArticle )
     {
-        const environmentParameter = this.getModelParameters();
-        const currentModelPath = this.modelPath;
+        this.decorItemArticle = decorItemArticle;
+        const currentDecorItemArticle = decorItemArticle;
+
+        const environmentParameter = await this.getModelParameters( this.decorItemArticle );
+
+        //Check if these model parameters are still needed
+        if( currentDecorItemArticle !== this.decorItemArticle )
+        {
+            return null;
+        }
 
         try
         {
             const model = await this.loader.loadAsync( this.modelPath );
             
             //Check if this model is still needed
-            if( currentModelPath !== this.modelPath )
+            if( currentDecorItemArticle !== this.decorItemArticle )
             {
                 this.deleteModel( model.scene );
                 return null;
@@ -31,7 +40,7 @@ export class ModelManager
         catch ( loadingError )
         {
             //Check if an error message is still needed
-            if ( currentModelPath !== this.modelPath )
+            if ( currentDecorItemArticle !== this.decorItemArticle )
             {
                 return null;
             }
@@ -40,14 +49,32 @@ export class ModelManager
         }
     }
 
-    //Method to get parameters of the new model and its environment
-    getModelParameters()
+    //Method to get parameters of the new model and its environment from the server and return environmentPath
+    async getModelParameters( decorItemArticle )
     {
-        this.modelPath = './Models_and_tools/origami_paper_crane_on_string.glb';
-        this.displacement = 2;
-        this.modelScale = 0.5;
+        let serverResponse;
 
-        return './Models_and_tools/ferndale_studio_01_1k.hdr';
+        try
+        {
+            serverResponse = await fetch( "http://localhost:8080/api/decor-item-model-parameters?article=" + encodeURIComponent( decorItemArticle ) );
+        }
+        catch ( networkError )
+        {
+            throw new Error( "Failed to connect to the server", { cause: networkError } );
+        }
+        
+        const modelParameters = await serverResponse.json();
+
+        if ( !serverResponse.ok )
+        {
+            throw new Error( modelParameters.Error );
+        }
+
+        this.modelPath = modelParameters.modelPath;
+        this.displacement = modelParameters.displacement;
+        this.modelScale = modelParameters.modelScale;
+
+        return modelParameters.environmentPath;
     }
 
     //Method to create a copy of the new model
@@ -56,6 +83,7 @@ export class ModelManager
         return this.decorationModel.clone();
     }
 
+    //Method to delete the current model from the program cache
     deleteModel( modelToDelete )
     {
         modelToDelete.traverse( ( child ) =>
@@ -78,9 +106,11 @@ export class ModelManager
         } );
     }
 
-    //Method to delete the current model and reset its parameters
+    //Method to call deleteModel( this.decorationModel ) and reset the current model parameters
     resetModule()
     {
+        this.decorItemArticle = null;
+
         if ( this.decorationModel )
         {
             this.deleteModel( this.decorationModel );

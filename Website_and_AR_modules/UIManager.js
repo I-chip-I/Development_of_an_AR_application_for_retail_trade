@@ -23,18 +23,19 @@ export class UIManager
         this.rebootSystem = rebootSystem;
     }
  
-    //Method to initialize event handlers for user interaction with elements of catalogue and product card interfaces
+    //Method to initialize event handlers for user interaction with elements of catalogue, product card and message box interfaces
     init()
     {
         this.catalogueGrid.addEventListener( 'click', ( event ) =>
         {
-            const chosenCard = event.target.closest( '.product-card' );
+            const chosenProductCard = event.target.closest( '.product-card' );
             
-            if ( chosenCard )
+            if ( chosenProductCard )
             {
-                const cardName = chosenCard.querySelector( '.catalogue-product-title' ).innerText;
+                const productName = chosenProductCard.querySelector( '.catalogue-product-title' ).innerText;
+                const productArticle = chosenProductCard.dataset.productArticle;
                 
-                this.openProductCardPage( cardName );
+                this.openProductCardPage( productName, productArticle );
             }
         } );
 
@@ -54,17 +55,17 @@ export class UIManager
         } );
     }
 
-    //Method to switch the catalogue interface to the product card interface, set the product card title and call loadNewModel()
-    async openProductCardPage( cardName )
+    //Method to switch the catalogue interface to the product card interface, set the product card title, call loadNewModel() and handle reported errors
+    async openProductCardPage( productName, productArticle )
     {
         this.cataloguePage.classList.add( "hidden" );
         this.productCardPage.classList.remove( "hidden" );
-        this.productCardTitle.innerText = cardName;
+        this.productCardTitle.innerText = productName;
         this.setARbutton( false );
 
         try
         {
-            const environmentParameter = await this.modelManager.loadNewModel();
+            const environmentParameter = await this.modelManager.loadNewModel( productArticle );
 
             if ( environmentParameter )
             {
@@ -72,21 +73,23 @@ export class UIManager
                 this.setARbutton( true );
             }
         }
-        catch ( loadingError )
+        catch ( reportedError )
         {
             this.rebootSystem( true );
 
-            if ( loadingError.message === "Error placeholder" )
+            switch ( reportedError.message )
             {
-                //Error placeholder
-            }
-            else if ( loadingError.message === "Failed to load decor item model" )
-            {
-                this.openMessagePage( "Failed to load decor item model", "Try reopening the card from the catalogue" );
-            }
-            else
-            {
-                this.openMessagePage( "Failed to load decor item environment", "Try reopening the card from the catalogue" );
+                case "Failed to connect to the server":
+                case "Failed to connect to the data base":
+                    this.openMessagePage( reportedError.message, "Try again later" );
+                    break;
+
+                case "Bad request":
+                case "Decor item was not found":
+                case "Failed to load decor item model":
+                case "Failed to load decor item environment":
+                    this.openMessagePage( reportedError.message, "Try reopening the card from the catalogue" );
+                    break;
             }
         }
     }
@@ -128,7 +131,7 @@ export class UIManager
         }
     }
 
-    //Method to switch the product card interface to the catalogue interface and call this.rebootSystem( true )
+    //Method to switch the product card interface to the catalogue interface and call rebootSystem( true )
     closeProductCardPage()
     {
         this.productCardPage.classList.add( "hidden" );
@@ -137,7 +140,7 @@ export class UIManager
         this.rebootSystem( true );
     }
 
-    //Method to show message interface
+    //Method to show message box interface
     openMessagePage( errorMessage, instruction )
     {
         this.errorMessageText.innerText = errorMessage;
@@ -145,7 +148,7 @@ export class UIManager
         this.messagePage.classList.remove( 'hidden' );
     }
 
-    //Method to hide message interface
+    //Method to hide message box interface
     closeMessagePage()
     {
         this.messagePage.classList.add( 'hidden' );
