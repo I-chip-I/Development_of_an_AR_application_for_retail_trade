@@ -11,6 +11,7 @@ public class QueryService
         this.decorItemRepository = repository;
     }
 
+    //Method to call findDecorItemData( article ) and return the search result
     public ModelParameters getModelParameters( String article ) throws SQLException
     {
         ModelParameters modelParameters = decorItemRepository.findDecorItemData( article );

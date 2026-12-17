@@ -69,13 +69,13 @@ export class SceneManager
         {
             const child = this.scene.children[ i ];
 
-            if ( child.userData && child.userData.tag == "model" ) 
+            if ( child.userData && child.userData.tag === "model" ) 
             {
                 this.scene.remove( child );
             }
         }
 
-        if( productCardPageClosed == true )
+        if( productCardPageClosed === true )
 	    {
 		    if ( this.scene.environment ) 
             {

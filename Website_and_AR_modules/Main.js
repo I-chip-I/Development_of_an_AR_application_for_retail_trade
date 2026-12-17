@@ -24,7 +24,7 @@ function rebootSystem( productCardPageClosed )
 {
 	sceneManager.resetModule( productCardPageClosed );
 
-	if( productCardPageClosed == true )
+	if( productCardPageClosed === true )
 	{
 		modelManager.resetModule();
 	}

@@ -14,6 +14,7 @@ public class ServerManager
         this.queryController = queryController;
     }
 
+    //Method to launch a local HTTP server to handle incoming requests on port 8080 with the "/api/decor-item-model-parameters" route
     public void start() throws IOException
     {
         localServer = HttpServer.create( new InetSocketAddress( 8080 ), 0 );

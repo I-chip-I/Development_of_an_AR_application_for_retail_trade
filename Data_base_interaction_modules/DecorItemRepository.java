@@ -9,7 +9,8 @@ import java.sql.SQLException;
 public class DecorItemRepository
 {
     private static final String dataBase = "jdbc:sqlite:DB_for_decorative_items_retail.db";
-
+    
+    //Method to make connection between program and database, find the queried data and return it
     public ModelParameters findDecorItemData( String article ) throws SQLException
     {
         String SQLquery = "SELECT d_m.model, d_t.displacement, d_m.scale, d_m.environment FROM decor_item d_i " + 
@@ -17,7 +18,7 @@ public class DecorItemRepository
                         " JOIN decor_type d_t ON d_t.id = d_i.decor_type_id " + 
                         " WHERE d_i.article_number = ?";
         
-        //Make connection between program and database using the installed driver and create a template of the SQL query for the connected data base
+        //Make connection between program and database using the installed driver and create a template of the SQL query for the connected database
         try ( Connection dataBaseConnection = DriverManager.getConnection( dataBase ); PreparedStatement compiledSQLqueryTemplate = dataBaseConnection.prepareStatement( SQLquery ) ) 
         {
             //Bind the received article to the SQL query template parameter

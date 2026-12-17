@@ -17,6 +17,7 @@ public class QueryController implements HttpHandler
         this.queryService = queryService;
     }
 
+    //Method to extract the query from the received request, build a response and handle related errors
     @Override
     public void handle( HttpExchange exchange ) throws IOException
     {
@@ -74,6 +75,7 @@ public class QueryController implements HttpHandler
         respond( exchange, response, statusCode );
     }
 
+    //Method to create  an output stream to the browser and to send the built response through it
     public void respond( HttpExchange exchange, String response, int statusCode ) throws IOException
     {
         //Convert the response to an array of bytes using the UTF-8 standard

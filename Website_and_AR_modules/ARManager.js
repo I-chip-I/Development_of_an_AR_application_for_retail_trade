@@ -106,7 +106,7 @@ export class ARManager
 
 			if ( Math.abs( surfaceNormal.y ) > 0.7)
             {
-				if ( this.firstHit == true )
+				if ( this.firstHit === true )
                 {
 					this.lastMarkPosition.copy( newPosition );
 					this.lastMarkQuaternion.copy( newQuaternion );
