@@ -44,15 +44,18 @@ INSERT INTO manufacturer_phone_number (manufacturer_id, phone_number) VALUES
 
 
 INSERT INTO decor_item (name, photo, article_number, decor_type_id, decor_variety_id, manufacturer_id, color, material, size, price) VALUES
-  ('Origami garland', './path_placeholder/photo.png', '0000000001', 1, 3, 1, 'multicolour', 'paper', '0,35 m × 0,35 m × 1 m', 300.00);
+  ('Origami garland', './path_placeholder/photo.png', '0000000001', 1, 3, 1, 'multicolour', 'paper', '0,35 m × 0,35 m × 1 m', 300.00),
+  ('Old kerosene lamp', './path_placeholder/another_photo.png', '0000000002', 2, 4, 1, 'copper', 'metal', '0,13 m × 0,13 m × 0,38 m', 680.00);
 
 
 INSERT INTO decor_model (decor_item_id, model, scale, environment) VALUES
-  (1, './Models_and_tools/origami_paper_crane_on_string.glb', 0.5, './Models_and_tools/ferndale_studio_01_1k.hdr');
+  (1, './Models_and_tools/origami_paper_crane_on_string.glb', 0.5, './Models_and_tools/ferndale_studio_01_1k.hdr'),
+  (2, './Models_and_tools/rusty_kerosene_lamp.glb', 0, './Models_and_tools/ferndale_studio_01_1k.hdr');
 
 
 INSERT INTO stock (decor_item_id, quantity)  VALUES
-  (1, 100);
+  (1, 100),
+  (2, 100);
 
 
 INSERT INTO client (last_name, first_name, middle_name, phone_number) VALUES

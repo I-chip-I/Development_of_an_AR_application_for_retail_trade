@@ -75,12 +75,12 @@ export class ARManager
                             
         this.mark.matrix.decompose( decorationObject.position, decorationObject.quaternion, decorationObject.scale );
 
-        if ( this.modelManager.displacement )
+        if ( this.modelManager.displacement !== 0 )
         {
             decorationObject.position.y = this.modelManager.displacement;
         }
 
-        if ( this.modelManager.modelScale )
+        if ( this.modelManager.modelScale !== 0 )
         {
             decorationObject.scale.set( this.modelManager.modelScale, this.modelManager.modelScale, this.modelManager.modelScale );
         }

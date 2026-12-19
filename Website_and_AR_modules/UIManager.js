@@ -8,6 +8,7 @@ export class UIManager
     catalogueGrid = document.getElementById( 'catalogue-grid' );
     productCardPage = document.getElementById( 'product-card-page' );
     productCardTitle = document.getElementById( 'product-card-title' );
+    productCardImage = document.getElementById( 'product-card-image' );
 
     ARbuttonPlaceholder = document.getElementById( 'ar-button-placeholder' );
     ARbuttonContainer = document.getElementById( 'ar-button-container' );
@@ -34,8 +35,9 @@ export class UIManager
             {
                 const productName = chosenProductCard.querySelector( '.catalogue-product-title' ).innerText;
                 const productArticle = chosenProductCard.dataset.productArticle;
+                const productImagePath = chosenProductCard.querySelector( '.catalogue-product-image' ).src;
                 
-                this.openProductCardPage( productName, productArticle );
+                this.openProductCardPage( productName, productArticle, productImagePath );
             }
         } );
 
@@ -56,11 +58,12 @@ export class UIManager
     }
 
     //Method to switch the catalogue interface to the product card interface, set the product card title, call loadNewModel() and handle reported errors
-    async openProductCardPage( productName, productArticle )
+    async openProductCardPage( productName, productArticle, productImagePath )
     {
         this.cataloguePage.classList.add( "hidden" );
         this.productCardPage.classList.remove( "hidden" );
         this.productCardTitle.innerText = productName;
+        this.productCardImage.src = productImagePath;
         this.setARbutton( false );
 
         try
