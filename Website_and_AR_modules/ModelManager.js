@@ -56,7 +56,9 @@ export class ModelManager
 
         try
         {
-            serverResponse = await fetch( "http://localhost:8080/api/decor-item-model-parameters?article=" + encodeURIComponent( decorItemArticle ) );
+            const URLparameters = new URLSearchParams( window.location.search );
+            const serverURL = URLparameters.get( 'server' ) || "http://localhost:8080";
+            serverResponse = await fetch( serverURL + "/api/decor-item-model-parameters?article=" + encodeURIComponent( decorItemArticle ) );
         }
         catch ( networkError )
         {
