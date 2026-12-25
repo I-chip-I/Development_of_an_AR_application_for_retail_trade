@@ -15,6 +15,9 @@ body
     margin: 0;
     overflow: hidden;
     position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 /* White background */
@@ -246,6 +249,66 @@ body
     font-size: 16px;
     font-weight: 400;
     line-height: 2.5;
+}
+
+/* Transparent touch overlay */
+#ar-overlay
+{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Exit AR button: inactive state */
+.exit-ar-button
+{
+    position: fixed;
+    top: max( 16px, env( safe-area-inset-top ) );
+    right: 28px;
+    background: none;
+    border: none;
+    font-size: 34px;
+    color: #ffffff;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 101;
+    text-shadow: 0 2px 6px rgba( 0, 0, 0, 0.45 );
+    transition: opacity 0.2s;
+}
+
+/* Exit AR button: active state */
+.exit-ar-button:active
+{
+    opacity: 0.7;
+}
+
+/* User hint box at the bottom matching app gradient */
+.ar-hint
+{
+    position: fixed;
+    bottom: max( 24px, env( safe-area-inset-bottom ) );
+    left: 50%;
+    transform: translateX( -50% );
+    width: max-content;
+    max-width: 88vw;
+    background: linear-gradient( to right, rgba( 50, 90, 158, 0.88 ), rgba( 26, 48, 121, 0.88 ), rgba( 44, 29, 76, 0.88 ) );
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 18px;
+    border: 1px solid rgba( 255, 255, 255, 0.22 );
+    box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.3 );
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    pointer-events: none;
+    z-index: 101;
+    backdrop-filter: blur( 6px );
+    -webkit-backdrop-filter: blur( 6px );
 }
 
 /* Adaptation for mobile devices */

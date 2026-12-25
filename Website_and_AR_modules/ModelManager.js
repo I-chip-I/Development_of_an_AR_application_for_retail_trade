@@ -58,14 +58,14 @@ export class ModelManager
         {
             const URLparameters = new URLSearchParams( window.location.search );
             const serverURL = URLparameters.get( 'server' ) || "http://localhost:8080";
-            serverResponse = await fetch( serverURL + "/api/decor-item-model-parameters?article=" + encodeURIComponent( decorItemArticle ) );
+            //serverResponse = await fetch( serverURL + "/api/decor-item-model-parameters?article=" + encodeURIComponent( decorItemArticle ) );
         }
         catch ( networkError )
         {
             throw new Error( "Failed to connect to the server", { cause: networkError } );
         }
         
-        const modelParameters = await serverResponse.json();
+        /*const modelParameters = await serverResponse.json();
 
         if ( !serverResponse.ok )
         {
@@ -76,13 +76,22 @@ export class ModelManager
         this.displacement = modelParameters.displacement;
         this.modelScale = modelParameters.modelScale;
 
-        return modelParameters.environmentPath;
-    }
+        //return modelParameters.environmentPath;*/
 
-    //Method to create a copy of the new model
-    createNewCopy()
-    {
-        return this.decorationModel.clone();
+        if ( decorItemArticle == "0000000001" )
+        {
+            this.modelPath = './Models_and_tools/origami_paper_crane_on_string.glb';
+            this.displacement = 2;
+            this.modelScale = 0.5;
+            return './Models_and_tools/ferndale_studio_01_1k.hdr'
+        }
+        else
+        {
+            this.modelPath = './Models_and_tools/rusty_kerosene_lamp.glb';
+            this.displacement = 0;
+            this.modelScale = 0;
+            return './Models_and_tools/ferndale_studio_01_1k.hdr'
+        }
     }
 
     //Method to delete the current model from the program cache

@@ -67,6 +67,13 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- AR overlay: overlay for touch gestures -->
+		<div id="ar-overlay" class="hidden">
+    		<button id="exit-ar-button" class="exit-ar-button" type="button" aria-label="EXIT AR">×</button>
+    		<div id="ar-hint-scan" class="ar-hint">Point your camera at a horizontal surface and slowly move your device side to side until the object appears</div>
+    		<div id="ar-hint-gestures" class="ar-hint hidden">Tap the object and swipe side to side to rotate it, or press and hold to move it to another spot</div>
+		</div>
 		<script type="module" src="./Website_and_AR_modules/Main.js"></script>
 	</body>
 </html>

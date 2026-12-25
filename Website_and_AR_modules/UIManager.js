@@ -17,6 +17,8 @@ export class UIManager
     errorMessageText = document.getElementById( 'error-message-text' );
     instructionText = document.getElementById( 'instruction-text' );
 
+    arOverlay = document.getElementById( 'ar-overlay' );
+
     constructor( modelManager, sceneManager, rebootSystem )
     {
         this.modelManager = modelManager;
@@ -143,7 +145,7 @@ export class UIManager
         this.rebootSystem( true );
     }
 
-    //Method to show message box interface
+    //Method to display message box interface
     openMessagePage( errorMessage, instruction )
     {
         this.errorMessageText.innerText = errorMessage;
@@ -155,5 +157,31 @@ export class UIManager
     closeMessagePage()
     {
         this.messagePage.classList.add( 'hidden' );
+    }
+
+    //Method to display or hide AR overlay
+    setAROverlayVisible( ARsessionIsActive )
+    {
+        if ( ARsessionIsActive )
+        {
+            this.arOverlay.classList.remove( 'hidden' );
+        }
+        else
+        {
+            this.arOverlay.classList.add( 'hidden' );
+        }
+    }
+
+    //Method to display user hints inside the AR overlay
+    setUserHint( isModelPlaced )
+    {
+        const surfaceScanningHint = document.getElementById( 'ar-hint-scan' );
+        const manageModelHint = document.getElementById( 'ar-hint-gestures' );
+
+        if ( surfaceScanningHint && manageModelHint )
+        {
+            surfaceScanningHint.classList.toggle( 'hidden', isModelPlaced );
+            manageModelHint.classList.toggle( 'hidden', !isModelPlaced );
+        }
     }
 }
